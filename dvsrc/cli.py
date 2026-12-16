@@ -141,6 +141,27 @@ def _profile_stage_b(args: argparse.Namespace) -> None:
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
+def _calibrate_factor_b(args: argparse.Namespace) -> None:
+    output = Path(args.output)
+    if output.exists() and (not output.is_dir() or any(output.iterdir())):
+        raise SystemExit("--output must be an empty or new directory")
+    if args.epochs is not None and args.epochs < 1:
+        raise SystemExit("--epochs must be at least 1")
+    if args.workers is not None and args.workers < 0:
+        raise SystemExit("--workers must be nonnegative")
+    if not Path(args.checkpoint).is_file():
+        raise SystemExit("--checkpoint must point to an existing file")
+    config = ExperimentConfig.from_yaml(args.config)
+    if args.workers is not None:
+        config.data.num_workers = args.workers
+        config.train.stage_b_workers_per_loader = args.workers
+    config.train.output_dir = str(output)
+    if args.seed is not None:
+        config.train.seed = args.seed
+    trainer = Trainer(config)
+    trainer.calibrate_factor_b(args.checkpoint, epochs=args.epochs)
+
+
 def _train_stage_b(args: argparse.Namespace) -> None:
     config = _configure_stage_b(args)
     result = Trainer(config).train_stage_b(
@@ -471,6 +492,18 @@ def build_parser() -> argparse.ArgumentParser:
     )
     train_b.add_argument("--output", required=True)
     train_b.set_defaults(func=_train_stage_b)
+
+    cal_b = sub.add_parser(
+        "calibrate-factor-b",
+        help="freeze encoder/rank and fit Factor B on balanced episodes",
+    )
+    cal_b.add_argument("--config", required=True)
+    cal_b.add_argument("--checkpoint", required=True)
+    cal_b.add_argument("--seed", type=int)
+    cal_b.add_argument("--workers", type=int)
+    cal_b.add_argument("--epochs", type=int)
+    cal_b.add_argument("--output", required=True)
+    cal_b.set_defaults(func=_calibrate_factor_b)
     evaluate = sub.add_parser("evaluate", help="evaluate a checkpoint on main and candidate-size manifests")
     evaluate.add_argument("--config", default=".Trash/workspace_reorg_20260907_131226/benchmark/configs/full.yaml")
     evaluate.add_argument("--checkpoint", required=True)

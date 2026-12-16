@@ -1,0 +1,57 @@
+{
+  "best_by_seed": {
+    "1": {
+      "epoch": 4,
+      "val_auc": 0.5164207175925926
+    },
+    "42": {
+      "epoch": 19,
+      "val_auc": 0.5187355324074074
+    },
+    "2024": {
+      "epoch": 7,
+      "val_auc": 0.5190248842592592
+    }
+  },
+  "bootstrap_replicates": 10000,
+  "device": "cpu",
+  "inputs": "Candidate-only trajectory features and grayscale rendering; no query, IDs or metadata",
+  "rank_1_matched": {
+    "n": 1152,
+    "rank_1": 0.2048611111111111,
+    "rank_1_delta_random": 0.004861111111111094,
+    "rank_1_delta_random_writer_ci95": [
+      -0.000347222222222221,
+      0.010069444444444436
+    ],
+    "rank_1_writer_ci95": [
+      0.1996527777777778,
+      0.21006944444444445
+    ]
+  },
+  "rank_1_original": {
+    "n": 1152,
+    "rank_1": 0.2647569444444444,
+    "rank_1_delta_random": 0.06475694444444441,
+    "rank_1_delta_random_writer_ci95": [
+      0.024826388888888856,
+      0.10295138888888888
+    ],
+    "rank_1_writer_ci95": [
+      0.22482638888888887,
+      0.3029513888888889
+    ]
+  },
+  "selection": "Highest validation eligibility AUROC per seed over 20 epochs, first epoch on ties; test uses mean of 3 seed probabilities",
+  "test": {
+    "auc": 0.6323061342592593,
+    "auc_writer_ci95": [
+      0.5911440248842593,
+      0.6805555555555556
+    ],
+    "average_precision": 0.5061639544503456,
+    "balanced_accuracy_at_0_5": 0.5034722222222222,
+    "n_eligible": 96,
+    "n_signatures": 240
+  }
+}

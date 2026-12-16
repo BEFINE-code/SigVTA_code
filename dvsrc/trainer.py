@@ -1227,6 +1227,15 @@ class Trainer:
             parameters.extend(self.model.t2_energy_adapter.parameters())
         return parameters
 
+    def _t2_b_presence_loss(self, logits: Tensor, target: Tensor) -> Tensor:
+        """Weight source-present examples in the Factor-B binary cross-entropy."""
+        pos_weight = float(self.config.train.t2_b_pos_weight)
+        if pos_weight == 1.0:
+            return torch.nn.functional.binary_cross_entropy_with_logits(logits, target)
+        return torch.nn.functional.binary_cross_entropy_with_logits(
+            logits, target, pos_weight=logits.new_tensor([pos_weight]),
+        )
+
     def _t2_b_epoch(self, loader: DataLoader, scheduler: LambdaLR, epoch: int) -> dict[str, float]:
         self._prepare_t2_b_modules()
         if hasattr(loader.batch_sampler, "set_epoch"):
@@ -1242,9 +1251,7 @@ class Trainer:
             with self._autocast():
                 output = self.model(batch)
                 target = batch["exist_label"].to(output["in_set_logit"].dtype)
-                loss = torch.nn.functional.binary_cross_entropy_with_logits(
-                    output["in_set_logit"], target,
-                )
+                loss = self._t2_b_presence_loss(output["in_set_logit"], target)
             self._require_finite(loss, "balanced T2-B pretraining loss")
             (loss / accumulation).backward()
             totals.append(loss.detach())
@@ -1335,6 +1342,153 @@ class Trainer:
         }
         atomic_json(self.output / "t2_b_status.json", result)
         return global_epoch, best_score, completed
+
+    def calibrate_factor_b(self, checkpoint_path: str | Path, epochs: int | None = None) -> dict[str, Any]:
+        """Fit Factor B on balanced SF episodes and select a checkpoint on validation."""
+        run_epochs = epochs if epochs is not None else max(1, self.config.train.t2_b_pretrain_epochs)
+        if run_epochs < 1:
+            raise ValueError("Factor-B calibration requires at least one epoch")
+        pos_weight = self.config.train.t2_b_pos_weight
+        if not math.isfinite(pos_weight) or pos_weight <= 0:
+            raise ValueError("t2_b_pos_weight must be finite and positive")
+        checkpoint_path = Path(checkpoint_path)
+        checkpoint = torch.load(checkpoint_path, map_location=self.device, weights_only=False)
+        self._validate_checkpoint_config(checkpoint)
+        self.model.load_state_dict(checkpoint["model"])
+        self._prepare_t2_b_modules()
+        b_parameters = self._t2_b_parameters()
+        self.optimizer = AdamW(
+            b_parameters,
+            lr=self.config.train.head_lr,
+            weight_decay=self.config.train.weight_decay,
+            fused=False,
+        )
+        workers = self.config.train.stage_b_workers_per_loader
+        loader = self.loader(
+            "train", "t2_b", train=True, num_workers=workers,
+        )
+        steps_per_epoch = math.ceil(len(loader) / max(1, self.config.train.t2_b_grad_accumulation))
+        if steps_per_epoch == 0:
+            raise ValueError("No balanced Factor-B training batches found")
+        scheduler = self._scheduler(run_epochs * steps_per_epoch)
+        best_score = -float("inf")
+        best_e0 = -float("inf")
+        stale = 0
+        patience = max(self.config.train.t2_b_patience, 4)
+        history_path = self.output / "b_calibration_history.jsonl"
+        history: list[dict[str, Any]] = []
+        print(
+            f"calibrate-factor-b checkpoint={checkpoint_path} epochs={run_epochs} "
+            f"pos_weight={self.config.train.t2_b_pos_weight} steps/epoch={steps_per_epoch}",
+            flush=True,
+        )
+        for epoch in range(run_epochs):
+            if stale >= patience:
+                print(f"early stop at epoch={epoch} stale={stale}", flush=True)
+                break
+            train_log = self._t2_b_epoch(loader, scheduler, epoch)
+            b_metrics = self.evaluate_balanced_b("val")
+            validation = self.evaluate_split("val", protocols=("t2",))
+            validation["t2_b_balanced"] = b_metrics
+            e0 = float(validation["t2"]["joint_accuracy"])
+            rank_1 = float(validation["t2"]["source_present"]["rank_1"])
+            present = float(b_metrics["present_recall"])
+            absent = float(b_metrics["absent_recall"])
+            eligible = (
+                present >= self.config.train.t2_b_min_class_recall
+                and absent >= self.config.train.t2_b_absent_recall_floor
+                and rank_1 >= self.config.train.checkpoint_min_rank_1
+            )
+            if self.config.train.t2_b_select_on_e0:
+                score = e0 + 0.05 * present if eligible else e0 - 1.0
+            else:
+                score = float(b_metrics["accuracy"])
+            improved = score > best_score
+            if improved:
+                best_score = score
+                best_e0 = e0
+                stale = 0
+            else:
+                stale += 1
+            row = {
+                "epoch": epoch,
+                "train": train_log,
+                "e0": e0,
+                "rank_1": rank_1,
+                "present_recall": present,
+                "absent_recall": absent,
+                "b_accuracy": float(b_metrics["accuracy"]),
+                "eligible": eligible,
+                "score": score,
+                "improved": improved,
+            }
+            history.append(row)
+            write_jsonl(history_path, history)
+            print(
+                f"b_cal epoch={epoch + 1}/{run_epochs} e0={e0:.4f} rank1={rank_1:.4f} "
+                f"B present={present:.4f} absent={absent:.4f} acc={b_metrics['accuracy']:.4f} "
+                f"eligible={eligible} score={score:.4f}",
+                flush=True,
+            )
+            state = {
+                "best_score": best_score,
+                "best_e0": best_e0,
+                "stale": stale,
+                "eligible": eligible,
+                "present_recall": present,
+                "absent_recall": absent,
+            }
+            self._checkpoint(
+                "last_b_cal.pt", epoch, validation, stage="t2_b", stage_epoch=epoch,
+                scheduler=scheduler, training_state=state,
+            )
+            if improved:
+                self._checkpoint(
+                    "best_b_cal.pt", epoch, validation, stage="t2_b", stage_epoch=epoch,
+                    scheduler=scheduler, training_state=state,
+                )
+            atomic_json(self.output / "b_calibration_status.json", {
+                "running": True,
+                "completed_epochs": epoch + 1,
+                "best_score": best_score,
+                "best_e0": best_e0,
+                "stale": stale,
+                "last": row,
+            })
+        best_path = self.output / "best_b_cal.pt"
+        if not best_path.exists():
+            raise RuntimeError("Factor-B calibration produced no selectable checkpoint")
+        best_checkpoint = torch.load(best_path, map_location=self.device, weights_only=False)
+        self.model.load_state_dict(best_checkpoint["model"])
+        a_threshold = None
+        if self.config.train.t2_balanced_a_enabled:
+            a_threshold, _ = self.evaluate_balanced_a("val")
+        reports = {
+            split: self.evaluate_t2_release(split, export=True, a_threshold=a_threshold)
+            for split in ("val", "test")
+        }
+        atomic_json(self.output / "t2_release_metrics.json", reports)
+        atomic_json(self.output / "b_calibration_status.json", {
+            "running": False,
+            "best_checkpoint": str(best_path.resolve()),
+            "best_score": best_score,
+            "best_e0": best_e0,
+            "reports": {
+                split: {
+                    "e0": report["metrics"]["E0_predicted_ABC"]["joint_accuracy"],
+                    "e2": report["metrics"]["E2_oracle_AB"]["joint_accuracy"],
+                    "rank_1": report["metrics"]["E0_predicted_ABC"]["source_present"]["rank_1"],
+                }
+                for split, report in reports.items()
+            },
+        })
+        print(json.dumps({
+            "best_checkpoint": str(best_path.resolve()),
+            "best_score": best_score,
+            "val_e0": reports["val"]["metrics"]["E0_predicted_ABC"]["joint_accuracy"],
+            "test_e0": reports["test"]["metrics"]["E0_predicted_ABC"]["joint_accuracy"],
+        }, ensure_ascii=False, indent=2), flush=True)
+        return reports
 
     def _balanced_a_backward(self, stream: Iterator[dict[str, Any]]) -> tuple[Tensor, dict[str, Any]]:
         batch = _move(next(stream), self.device)

@@ -1,0 +1,1130 @@
+{
+  "bootstrap_replicates": 10000,
+  "far_selection": "Lowest threshold meeting the validation pooled FAR target",
+  "n_unique_pairs": 8449,
+  "protocols": {
+    "matched": {
+      "geometry_xy": {
+        "test": {
+          "mrr": 0.6664785879629629,
+          "n": 2304,
+          "n_source_present": 1152,
+          "operating_points": {
+            "far_10pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 574,
+                  "n": 576,
+                  "rejected": 574,
+                  "wrong_attribution": 2
+                },
+                "source_absent": {
+                  "correct": 461,
+                  "n": 576,
+                  "rejected": 461,
+                  "wrong_attribution": 115
+                },
+                "source_present": {
+                  "correct": 250,
+                  "n": 1152,
+                  "rejected": 802,
+                  "wrong_attribution": 100
+                }
+              },
+              "joint_accuracy": 0.5577256944444444,
+              "joint_writer_ci95": [
+                0.5251627604166667,
+                0.5933159722222222
+              ],
+              "n_correct": 1285,
+              "pooled_far": 0.1015625,
+              "present_recovery": 0.2170138888888889,
+              "threshold": -0.02973817020555739
+            },
+            "far_1pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 576,
+                  "n": 576,
+                  "rejected": 576,
+                  "wrong_attribution": 0
+                },
+                "source_absent": {
+                  "correct": 563,
+                  "n": 576,
+                  "rejected": 563,
+                  "wrong_attribution": 13
+                },
+                "source_present": {
+                  "correct": 132,
+                  "n": 1152,
+                  "rejected": 1014,
+                  "wrong_attribution": 6
+                }
+              },
+              "joint_accuracy": 0.5516493055555556,
+              "joint_writer_ci95": [
+                0.5208333333333334,
+                0.5868164062499999
+              ],
+              "n_correct": 1271,
+              "pooled_far": 0.011284722222222222,
+              "present_recovery": 0.11458333333333333,
+              "threshold": -0.022139186387653775
+            },
+            "far_5pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 576,
+                  "n": 576,
+                  "rejected": 576,
+                  "wrong_attribution": 0
+                },
+                "source_absent": {
+                  "correct": 491,
+                  "n": 576,
+                  "rejected": 491,
+                  "wrong_attribution": 85
+                },
+                "source_present": {
+                  "correct": 202,
+                  "n": 1152,
+                  "rejected": 879,
+                  "wrong_attribution": 71
+                }
+              },
+              "joint_accuracy": 0.55078125,
+              "joint_writer_ci95": [
+                0.521701388888889,
+                0.5789930555555556
+              ],
+              "n_correct": 1269,
+              "pooled_far": 0.07378472222222222,
+              "present_recovery": 0.1753472222222222,
+              "threshold": -0.02712415993837392
+            },
+            "joint_accuracy": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 574,
+                  "n": 576,
+                  "rejected": 574,
+                  "wrong_attribution": 2
+                },
+                "source_absent": {
+                  "correct": 464,
+                  "n": 576,
+                  "rejected": 464,
+                  "wrong_attribution": 112
+                },
+                "source_present": {
+                  "correct": 233,
+                  "n": 1152,
+                  "rejected": 819,
+                  "wrong_attribution": 100
+                }
+              },
+              "joint_accuracy": 0.5516493055555556,
+              "joint_writer_ci95": [
+                0.5208333333333334,
+                0.583767361111111
+              ],
+              "n_correct": 1271,
+              "pooled_far": 0.09895833333333333,
+              "present_recovery": 0.20225694444444445,
+              "threshold": -0.029489831116961795
+            }
+          },
+          "rank_1": 0.4852430555555556,
+          "rank_1_writer_ci95": [
+            0.4079861111111111,
+            0.568576388888889
+          ],
+          "rank_3": 0.7960069444444444,
+          "source_existence_auroc": 0.6721971299913194
+        },
+        "val": {
+          "mrr": 0.6542824074074074,
+          "n": 2304,
+          "n_source_present": 1152,
+          "operating_points": {
+            "far_10pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 567,
+                  "n": 576,
+                  "rejected": 567,
+                  "wrong_attribution": 9
+                },
+                "source_absent": {
+                  "correct": 473,
+                  "n": 576,
+                  "rejected": 473,
+                  "wrong_attribution": 103
+                },
+                "source_present": {
+                  "correct": 342,
+                  "n": 1152,
+                  "rejected": 741,
+                  "wrong_attribution": 69
+                }
+              },
+              "joint_accuracy": 0.5998263888888888,
+              "joint_writer_ci95": [
+                0.5551215277777778,
+                0.6471354166666666
+              ],
+              "n_correct": 1382,
+              "pooled_far": 0.09722222222222222,
+              "present_recovery": 0.296875,
+              "threshold": -0.02973817020555739
+            },
+            "far_1pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 576,
+                  "n": 576,
+                  "rejected": 576,
+                  "wrong_attribution": 0
+                },
+                "source_absent": {
+                  "correct": 566,
+                  "n": 576,
+                  "rejected": 566,
+                  "wrong_attribution": 10
+                },
+                "source_present": {
+                  "correct": 204,
+                  "n": 1152,
+                  "rejected": 948,
+                  "wrong_attribution": 0
+                }
+              },
+              "joint_accuracy": 0.5842013888888888,
+              "joint_writer_ci95": [
+                0.5447048611111112,
+                0.6245659722222222
+              ],
+              "n_correct": 1346,
+              "pooled_far": 0.008680555555555556,
+              "present_recovery": 0.17708333333333334,
+              "threshold": -0.022139186387653775
+            },
+            "far_5pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 574,
+                  "n": 576,
+                  "rejected": 574,
+                  "wrong_attribution": 2
+                },
+                "source_absent": {
+                  "correct": 522,
+                  "n": 576,
+                  "rejected": 522,
+                  "wrong_attribution": 54
+                },
+                "source_present": {
+                  "correct": 270,
+                  "n": 1152,
+                  "rejected": 857,
+                  "wrong_attribution": 25
+                }
+              },
+              "joint_accuracy": 0.5928819444444444,
+              "joint_writer_ci95": [
+                0.5611979166666666,
+                0.625
+              ],
+              "n_correct": 1366,
+              "pooled_far": 0.04861111111111111,
+              "present_recovery": 0.234375,
+              "threshold": -0.02712415993837392
+            },
+            "joint_accuracy": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 567,
+                  "n": 576,
+                  "rejected": 567,
+                  "wrong_attribution": 9
+                },
+                "source_absent": {
+                  "correct": 487,
+                  "n": 576,
+                  "rejected": 487,
+                  "wrong_attribution": 89
+                },
+                "source_present": {
+                  "correct": 342,
+                  "n": 1152,
+                  "rejected": 756,
+                  "wrong_attribution": 54
+                }
+              },
+              "joint_accuracy": 0.6059027777777778,
+              "joint_writer_ci95": [
+                0.5620659722222222,
+                0.6514756944444445
+              ],
+              "n_correct": 1396,
+              "pooled_far": 0.08506944444444445,
+              "present_recovery": 0.296875,
+              "threshold": -0.029489831116961795
+            }
+          },
+          "rank_1": 0.4748263888888889,
+          "rank_1_writer_ci95": [
+            0.3663194444444445,
+            0.5902777777777778
+          ],
+          "rank_3": 0.7743055555555556,
+          "source_existence_auroc": 0.6990220811631945
+        }
+      },
+      "multivariate_xy_pressure_speed": {
+        "test": {
+          "mrr": 0.4643373842592593,
+          "n": 2304,
+          "n_source_present": 1152,
+          "operating_points": {
+            "far_10pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 556,
+                  "n": 576,
+                  "rejected": 556,
+                  "wrong_attribution": 20
+                },
+                "source_absent": {
+                  "correct": 367,
+                  "n": 576,
+                  "rejected": 367,
+                  "wrong_attribution": 209
+                },
+                "source_present": {
+                  "correct": 76,
+                  "n": 1152,
+                  "rejected": 725,
+                  "wrong_attribution": 351
+                }
+              },
+              "joint_accuracy": 0.43359375,
+              "joint_writer_ci95": [
+                0.3914930555555555,
+                0.47092013888888884
+              ],
+              "n_correct": 999,
+              "pooled_far": 0.1987847222222222,
+              "present_recovery": 0.06597222222222222,
+              "threshold": -17.037750257244625
+            },
+            "far_1pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 576,
+                  "n": 576,
+                  "rejected": 576,
+                  "wrong_attribution": 0
+                },
+                "source_absent": {
+                  "correct": 567,
+                  "n": 576,
+                  "rejected": 567,
+                  "wrong_attribution": 9
+                },
+                "source_present": {
+                  "correct": 4,
+                  "n": 1152,
+                  "rejected": 1129,
+                  "wrong_attribution": 19
+                }
+              },
+              "joint_accuracy": 0.4978298611111111,
+              "joint_writer_ci95": [
+                0.49348958333333326,
+                0.5
+              ],
+              "n_correct": 1147,
+              "pooled_far": 0.0078125,
+              "present_recovery": 0.003472222222222222,
+              "threshold": -9.963120462788996
+            },
+            "far_5pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 569,
+                  "n": 576,
+                  "rejected": 569,
+                  "wrong_attribution": 7
+                },
+                "source_absent": {
+                  "correct": 440,
+                  "n": 576,
+                  "rejected": 440,
+                  "wrong_attribution": 136
+                },
+                "source_present": {
+                  "correct": 52,
+                  "n": 1152,
+                  "rejected": 907,
+                  "wrong_attribution": 193
+                }
+              },
+              "joint_accuracy": 0.4605034722222222,
+              "joint_writer_ci95": [
+                0.4318576388888889,
+                0.4856770833333333
+              ],
+              "n_correct": 1061,
+              "pooled_far": 0.12413194444444445,
+              "present_recovery": 0.04513888888888889,
+              "threshold": -15.545535199076607
+            },
+            "joint_accuracy": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 576,
+                  "n": 576,
+                  "rejected": 576,
+                  "wrong_attribution": 0
+                },
+                "source_absent": {
+                  "correct": 567,
+                  "n": 576,
+                  "rejected": 567,
+                  "wrong_attribution": 9
+                },
+                "source_present": {
+                  "correct": 4,
+                  "n": 1152,
+                  "rejected": 1129,
+                  "wrong_attribution": 19
+                }
+              },
+              "joint_accuracy": 0.4978298611111111,
+              "joint_writer_ci95": [
+                0.49348958333333326,
+                0.5
+              ],
+              "n_correct": 1147,
+              "pooled_far": 0.0078125,
+              "present_recovery": 0.003472222222222222,
+              "threshold": -8.973933975710425
+            }
+          },
+          "rank_1": 0.21006944444444445,
+          "rank_1_writer_ci95": [
+            0.18229166666666666,
+            0.23786892361111087
+          ],
+          "rank_3": 0.5980902777777778,
+          "source_existence_auroc": 0.6479175708912037
+        },
+        "val": {
+          "mrr": 0.48671875000000003,
+          "n": 2304,
+          "n_source_present": 1152,
+          "operating_points": {
+            "far_10pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 566,
+                  "n": 576,
+                  "rejected": 566,
+                  "wrong_attribution": 10
+                },
+                "source_absent": {
+                  "correct": 474,
+                  "n": 576,
+                  "rejected": 474,
+                  "wrong_attribution": 102
+                },
+                "source_present": {
+                  "correct": 76,
+                  "n": 1152,
+                  "rejected": 922,
+                  "wrong_attribution": 154
+                }
+              },
+              "joint_accuracy": 0.484375,
+              "joint_writer_ci95": [
+                0.46354166666666674,
+                0.50390625
+              ],
+              "n_correct": 1116,
+              "pooled_far": 0.09722222222222222,
+              "present_recovery": 0.06597222222222222,
+              "threshold": -17.037750257244625
+            },
+            "far_1pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 576,
+                  "n": 576,
+                  "rejected": 576,
+                  "wrong_attribution": 0
+                },
+                "source_absent": {
+                  "correct": 567,
+                  "n": 576,
+                  "rejected": 567,
+                  "wrong_attribution": 9
+                },
+                "source_present": {
+                  "correct": 12,
+                  "n": 1152,
+                  "rejected": 1129,
+                  "wrong_attribution": 11
+                }
+              },
+              "joint_accuracy": 0.5013020833333334,
+              "joint_writer_ci95": [
+                0.5,
+                0.50390625
+              ],
+              "n_correct": 1155,
+              "pooled_far": 0.0078125,
+              "present_recovery": 0.010416666666666666,
+              "threshold": -9.963120462788996
+            },
+            "far_5pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 572,
+                  "n": 576,
+                  "rejected": 572,
+                  "wrong_attribution": 4
+                },
+                "source_absent": {
+                  "correct": 526,
+                  "n": 576,
+                  "rejected": 526,
+                  "wrong_attribution": 50
+                },
+                "source_present": {
+                  "correct": 48,
+                  "n": 1152,
+                  "rejected": 1023,
+                  "wrong_attribution": 81
+                }
+              },
+              "joint_accuracy": 0.4973958333333333,
+              "joint_writer_ci95": [
+                0.4778645833333333,
+                0.515625
+              ],
+              "n_correct": 1146,
+              "pooled_far": 0.046875,
+              "present_recovery": 0.041666666666666664,
+              "threshold": -15.545535199076607
+            },
+            "joint_accuracy": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 576,
+                  "n": 576,
+                  "rejected": 576,
+                  "wrong_attribution": 0
+                },
+                "source_absent": {
+                  "correct": 576,
+                  "n": 576,
+                  "rejected": 576,
+                  "wrong_attribution": 0
+                },
+                "source_present": {
+                  "correct": 12,
+                  "n": 1152,
+                  "rejected": 1140,
+                  "wrong_attribution": 0
+                }
+              },
+              "joint_accuracy": 0.5052083333333334,
+              "joint_writer_ci95": [
+                0.5,
+                0.515625
+              ],
+              "n_correct": 1164,
+              "pooled_far": 0.0,
+              "present_recovery": 0.010416666666666666,
+              "threshold": -8.973933975710425
+            }
+          },
+          "rank_1": 0.23524305555555555,
+          "rank_1_writer_ci95": [
+            0.18142361111111113,
+            0.2951388888888889
+          ],
+          "rank_3": 0.6458333333333334,
+          "source_existence_auroc": 0.6621979136525848
+        }
+      }
+    },
+    "original": {
+      "geometry_xy": {
+        "test": {
+          "mrr": 0.6741753472222222,
+          "n": 2304,
+          "n_source_present": 1152,
+          "operating_points": {
+            "far_10pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 575,
+                  "n": 576,
+                  "rejected": 575,
+                  "wrong_attribution": 1
+                },
+                "source_absent": {
+                  "correct": 477,
+                  "n": 576,
+                  "rejected": 477,
+                  "wrong_attribution": 99
+                },
+                "source_present": {
+                  "correct": 273,
+                  "n": 1152,
+                  "rejected": 805,
+                  "wrong_attribution": 74
+                }
+              },
+              "joint_accuracy": 0.5750868055555556,
+              "joint_writer_ci95": [
+                0.5403645833333334,
+                0.6141493055555556
+              ],
+              "n_correct": 1325,
+              "pooled_far": 0.08680555555555555,
+              "present_recovery": 0.23697916666666666,
+              "threshold": -0.03019970892757656
+            },
+            "far_1pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 576,
+                  "n": 576,
+                  "rejected": 576,
+                  "wrong_attribution": 0
+                },
+                "source_absent": {
+                  "correct": 571,
+                  "n": 576,
+                  "rejected": 571,
+                  "wrong_attribution": 5
+                },
+                "source_present": {
+                  "correct": 108,
+                  "n": 1152,
+                  "rejected": 1044,
+                  "wrong_attribution": 0
+                }
+              },
+              "joint_accuracy": 0.5447048611111112,
+              "joint_writer_ci95": [
+                0.5104166666666666,
+                0.584201388888889
+              ],
+              "n_correct": 1255,
+              "pooled_far": 0.004340277777777778,
+              "present_recovery": 0.09375,
+              "threshold": -0.020787772684551273
+            },
+            "far_5pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 576,
+                  "n": 576,
+                  "rejected": 576,
+                  "wrong_attribution": 0
+                },
+                "source_absent": {
+                  "correct": 520,
+                  "n": 576,
+                  "rejected": 520,
+                  "wrong_attribution": 56
+                },
+                "source_present": {
+                  "correct": 204,
+                  "n": 1152,
+                  "rejected": 894,
+                  "wrong_attribution": 54
+                }
+              },
+              "joint_accuracy": 0.5642361111111112,
+              "joint_writer_ci95": [
+                0.532986111111111,
+                0.5972222222222222
+              ],
+              "n_correct": 1300,
+              "pooled_far": 0.04861111111111111,
+              "present_recovery": 0.17708333333333334,
+              "threshold": -0.027023853410620434
+            },
+            "joint_accuracy": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 575,
+                  "n": 576,
+                  "rejected": 575,
+                  "wrong_attribution": 1
+                },
+                "source_absent": {
+                  "correct": 464,
+                  "n": 576,
+                  "rejected": 464,
+                  "wrong_attribution": 112
+                },
+                "source_present": {
+                  "correct": 273,
+                  "n": 1152,
+                  "rejected": 795,
+                  "wrong_attribution": 84
+                }
+              },
+              "joint_accuracy": 0.5694444444444444,
+              "joint_writer_ci95": [
+                0.5334092881944444,
+                0.6106770833333334
+              ],
+              "n_correct": 1312,
+              "pooled_far": 0.09809027777777778,
+              "present_recovery": 0.23697916666666666,
+              "threshold": -0.03079454371354718
+            }
+          },
+          "rank_1": 0.4982638888888889,
+          "rank_1_writer_ci95": [
+            0.40190972222222227,
+            0.6006944444444444
+          ],
+          "rank_3": 0.8012152777777778,
+          "source_existence_auroc": 0.6726458514178241
+        },
+        "val": {
+          "mrr": 0.6684461805555556,
+          "n": 2304,
+          "n_source_present": 1152,
+          "operating_points": {
+            "far_10pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 567,
+                  "n": 576,
+                  "rejected": 567,
+                  "wrong_attribution": 9
+                },
+                "source_absent": {
+                  "correct": 470,
+                  "n": 576,
+                  "rejected": 470,
+                  "wrong_attribution": 106
+                },
+                "source_present": {
+                  "correct": 342,
+                  "n": 1152,
+                  "rejected": 726,
+                  "wrong_attribution": 84
+                }
+              },
+              "joint_accuracy": 0.5985243055555556,
+              "joint_writer_ci95": [
+                0.5594618055555556,
+                0.6453993055555555
+              ],
+              "n_correct": 1379,
+              "pooled_far": 0.0998263888888889,
+              "present_recovery": 0.296875,
+              "threshold": -0.03019970892757656
+            },
+            "far_1pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 576,
+                  "n": 576,
+                  "rejected": 576,
+                  "wrong_attribution": 0
+                },
+                "source_absent": {
+                  "correct": 565,
+                  "n": 576,
+                  "rejected": 565,
+                  "wrong_attribution": 11
+                },
+                "source_present": {
+                  "correct": 192,
+                  "n": 1152,
+                  "rejected": 958,
+                  "wrong_attribution": 2
+                }
+              },
+              "joint_accuracy": 0.5785590277777778,
+              "joint_writer_ci95": [
+                0.5416666666666666,
+                0.6171874999999999
+              ],
+              "n_correct": 1333,
+              "pooled_far": 0.009548611111111112,
+              "present_recovery": 0.16666666666666666,
+              "threshold": -0.020787772684551273
+            },
+            "far_5pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 573,
+                  "n": 576,
+                  "rejected": 573,
+                  "wrong_attribution": 3
+                },
+                "source_absent": {
+                  "correct": 522,
+                  "n": 576,
+                  "rejected": 522,
+                  "wrong_attribution": 54
+                },
+                "source_present": {
+                  "correct": 259,
+                  "n": 1152,
+                  "rejected": 861,
+                  "wrong_attribution": 32
+                }
+              },
+              "joint_accuracy": 0.5876736111111112,
+              "joint_writer_ci95": [
+                0.5555555555555555,
+                0.6163194444444444
+              ],
+              "n_correct": 1354,
+              "pooled_far": 0.049479166666666664,
+              "present_recovery": 0.2248263888888889,
+              "threshold": -0.027023853410620434
+            },
+            "joint_accuracy": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 567,
+                  "n": 576,
+                  "rejected": 567,
+                  "wrong_attribution": 9
+                },
+                "source_absent": {
+                  "correct": 462,
+                  "n": 576,
+                  "rejected": 462,
+                  "wrong_attribution": 114
+                },
+                "source_present": {
+                  "correct": 354,
+                  "n": 1152,
+                  "rejected": 711,
+                  "wrong_attribution": 87
+                }
+              },
+              "joint_accuracy": 0.6002604166666666,
+              "joint_writer_ci95": [
+                0.5577256944444444,
+                0.6488715277777778
+              ],
+              "n_correct": 1383,
+              "pooled_far": 0.10677083333333333,
+              "present_recovery": 0.3072916666666667,
+              "threshold": -0.03079454371354718
+            }
+          },
+          "rank_1": 0.5017361111111112,
+          "rank_1_writer_ci95": [
+            0.41840277777777785,
+            0.5885416666666666
+          ],
+          "rank_3": 0.7682291666666666,
+          "source_existence_auroc": 0.7026796694155093
+        }
+      },
+      "multivariate_xy_pressure_speed": {
+        "test": {
+          "mrr": 0.47171585648148157,
+          "n": 2304,
+          "n_source_present": 1152,
+          "operating_points": {
+            "far_10pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 561,
+                  "n": 576,
+                  "rejected": 561,
+                  "wrong_attribution": 15
+                },
+                "source_absent": {
+                  "correct": 369,
+                  "n": 576,
+                  "rejected": 369,
+                  "wrong_attribution": 207
+                },
+                "source_present": {
+                  "correct": 87,
+                  "n": 1152,
+                  "rejected": 735,
+                  "wrong_attribution": 330
+                }
+              },
+              "joint_accuracy": 0.44140625,
+              "joint_writer_ci95": [
+                0.39887152777777773,
+                0.4796006944444444
+              ],
+              "n_correct": 1017,
+              "pooled_far": 0.19270833333333334,
+              "present_recovery": 0.07552083333333333,
+              "threshold": -17.178410015417928
+            },
+            "far_1pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 576,
+                  "n": 576,
+                  "rejected": 576,
+                  "wrong_attribution": 0
+                },
+                "source_absent": {
+                  "correct": 561,
+                  "n": 576,
+                  "rejected": 561,
+                  "wrong_attribution": 15
+                },
+                "source_present": {
+                  "correct": 18,
+                  "n": 1152,
+                  "rejected": 1107,
+                  "wrong_attribution": 27
+                }
+              },
+              "joint_accuracy": 0.5013020833333334,
+              "joint_writer_ci95": [
+                0.5,
+                0.5030381944444445
+              ],
+              "n_correct": 1155,
+              "pooled_far": 0.013020833333333334,
+              "present_recovery": 0.015625,
+              "threshold": -11.348159868048251
+            },
+            "far_5pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 568,
+                  "n": 576,
+                  "rejected": 568,
+                  "wrong_attribution": 8
+                },
+                "source_absent": {
+                  "correct": 441,
+                  "n": 576,
+                  "rejected": 441,
+                  "wrong_attribution": 135
+                },
+                "source_present": {
+                  "correct": 53,
+                  "n": 1152,
+                  "rejected": 890,
+                  "wrong_attribution": 209
+                }
+              },
+              "joint_accuracy": 0.4609375,
+              "joint_writer_ci95": [
+                0.43359375,
+                0.4856770833333333
+              ],
+              "n_correct": 1062,
+              "pooled_far": 0.12413194444444445,
+              "present_recovery": 0.04600694444444445,
+              "threshold": -15.703081899220706
+            },
+            "joint_accuracy": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 576,
+                  "n": 576,
+                  "rejected": 576,
+                  "wrong_attribution": 0
+                },
+                "source_absent": {
+                  "correct": 572,
+                  "n": 576,
+                  "rejected": 572,
+                  "wrong_attribution": 4
+                },
+                "source_present": {
+                  "correct": 8,
+                  "n": 1152,
+                  "rejected": 1137,
+                  "wrong_attribution": 7
+                }
+              },
+              "joint_accuracy": 0.5017361111111112,
+              "joint_writer_ci95": [
+                0.5,
+                0.5052083333333334
+              ],
+              "n_correct": 1156,
+              "pooled_far": 0.003472222222222222,
+              "present_recovery": 0.006944444444444444,
+              "threshold": -8.973933975710425
+            }
+          },
+          "rank_1": 0.2230902777777778,
+          "rank_1_writer_ci95": [
+            0.1519097222222222,
+            0.3064236111111111
+          ],
+          "rank_3": 0.6180555555555556,
+          "source_existence_auroc": 0.6514640148775077
+        },
+        "val": {
+          "mrr": 0.5075376157407407,
+          "n": 2304,
+          "n_source_present": 1152,
+          "operating_points": {
+            "far_10pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 560,
+                  "n": 576,
+                  "rejected": 560,
+                  "wrong_attribution": 16
+                },
+                "source_absent": {
+                  "correct": 478,
+                  "n": 576,
+                  "rejected": 478,
+                  "wrong_attribution": 98
+                },
+                "source_present": {
+                  "correct": 68,
+                  "n": 1152,
+                  "rejected": 935,
+                  "wrong_attribution": 149
+                }
+              },
+              "joint_accuracy": 0.4800347222222222,
+              "joint_writer_ci95": [
+                0.4479166666666667,
+                0.5047743055555556
+              ],
+              "n_correct": 1106,
+              "pooled_far": 0.09895833333333333,
+              "present_recovery": 0.059027777777777776,
+              "threshold": -17.178410015417928
+            },
+            "far_1pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 576,
+                  "n": 576,
+                  "rejected": 576,
+                  "wrong_attribution": 0
+                },
+                "source_absent": {
+                  "correct": 565,
+                  "n": 576,
+                  "rejected": 565,
+                  "wrong_attribution": 11
+                },
+                "source_present": {
+                  "correct": 12,
+                  "n": 1152,
+                  "rejected": 1128,
+                  "wrong_attribution": 12
+                }
+              },
+              "joint_accuracy": 0.5004340277777778,
+              "joint_writer_ci95": [
+                0.49609375,
+                0.5052083333333334
+              ],
+              "n_correct": 1153,
+              "pooled_far": 0.009548611111111112,
+              "present_recovery": 0.010416666666666666,
+              "threshold": -11.348159868048251
+            },
+            "far_5pct": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 569,
+                  "n": 576,
+                  "rejected": 569,
+                  "wrong_attribution": 7
+                },
+                "source_absent": {
+                  "correct": 527,
+                  "n": 576,
+                  "rejected": 527,
+                  "wrong_attribution": 49
+                },
+                "source_present": {
+                  "correct": 46,
+                  "n": 1152,
+                  "rejected": 1023,
+                  "wrong_attribution": 83
+                }
+              },
+              "joint_accuracy": 0.4956597222222222,
+              "joint_writer_ci95": [
+                0.4748263888888889,
+                0.513888888888889
+              ],
+              "n_correct": 1142,
+              "pooled_far": 0.04861111111111111,
+              "present_recovery": 0.03993055555555555,
+              "threshold": -15.703081899220706
+            },
+            "joint_accuracy": {
+              "by_type": {
+                "rf_no_source": {
+                  "correct": 576,
+                  "n": 576,
+                  "rejected": 576,
+                  "wrong_attribution": 0
+                },
+                "source_absent": {
+                  "correct": 576,
+                  "n": 576,
+                  "rejected": 576,
+                  "wrong_attribution": 0
+                },
+                "source_present": {
+                  "correct": 12,
+                  "n": 1152,
+                  "rejected": 1140,
+                  "wrong_attribution": 0
+                }
+              },
+              "joint_accuracy": 0.5052083333333334,
+              "joint_writer_ci95": [
+                0.5,
+                0.515625
+              ],
+              "n_correct": 1164,
+              "pooled_far": 0.0,
+              "present_recovery": 0.010416666666666666,
+              "threshold": -8.973933975710425
+            }
+          },
+          "rank_1": 0.2664930555555556,
+          "rank_1_writer_ci95": [
+            0.20225694444444442,
+            0.3324652777777778
+          ],
+          "rank_3": 0.6684027777777778,
+          "source_existence_auroc": 0.6649286717544367
+        }
+      }
+    }
+  },
+  "score": "Negative length-normalized DTW cost; reject when best score is below threshold",
+  "selection": "Sweep distinct validation scores plus reject-all; maximize validation E0; prefer higher threshold on ties",
+  "ties": "Uniform tie credit for ranking; first pool position for final DTW attribution on exact score ties",
+  "trajectory": {
+    "max_points": 512,
+    "window_fraction": 0.2
+  }
+}

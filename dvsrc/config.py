@@ -188,6 +188,9 @@ class TrainConfig:
     t2_b_loss_weight: float = 1.0
     t2_b_max_balanced_accuracy_drop: float = 0.02
     t2_b_min_class_recall: float = 0.20
+    t2_b_pos_weight: float = 1.0
+    t2_b_absent_recall_floor: float = 0.68
+    t2_b_select_on_e0: bool = False
     t2_initialization_checkpoint: str | None = None
     t2_scratch_from_stage_a: bool = False
     t2_adapter_distillation_steps: int = 0
