@@ -1,6 +1,10 @@
 # TRACE-Net code release
 
-This folder contains the code, experiment configurations, and tests needed to inspect and rerun TRACE-Net. It intentionally excludes datasets, caches, checkpoints, predictions, logs, and generated results.
+This folder contains the code, experiment configurations, and tests needed to inspect and rerun TRACE-Net. It intentionally excludes datasets, caches, checkpoints, predictions, logs, and sample-level results.
+
+## SigVTA reproducibility
+
+See the [reproduction instructions and aggregate metrics](reproducibility/) for the candidate-only and DTW comparisons. With an approved local copy of SigVTA, run [run_experiments.py](reproducibility/run_experiments.py), then [candidate_neural.py](reproducibility/candidate_neural.py), and finally [audit_results.py](reproducibility/audit_results.py).
 
 ## Included
 
